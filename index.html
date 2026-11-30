@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCart — Online Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">🛒</span>
+                <div>
+                    <h1>TechCart Store</h1>
+                    <p class="tagline">Simple Online Shopping Cart</p>
+                </div>
+            </div>
+            <a href="#cart-section" class="cart-badge" aria-label="View shopping cart">
+                <span>Cart</span>
+                <span id="header-cart-count" class="badge-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="store-layout">
+        <!-- 1. Product Section -->
+        <section c lass="products-section" aria-labelledby="products-heading">
+            <div class="section-header">
+                <h2 id="products-heading">Featured Products</h2>
+                <span class="section-subtitle">6 items available</span>
+            </div>
+
+            <div class="products-grid">
+                <article class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL9AThpxIU1qw5eNzbksUYRgjUBNivPt5OagWsYEJDzw&s=10" alt="Wireless Headphones" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Wireless Headphones</h3>
+                        <p class="product-price">$79.99</p>
+                        <button type="button" class="btn-add" onclick="addToCart(1)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEBJijGX8o2ZnyA7ksfL7Z2xcS-dBaksNaB9Qt3FVpYw&s" alt="Smart Fitness Watch" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Smart Fitness Watch</h3>
+                        <p class="product-price">$129.99</p>
+                        <button type="button" class="btn-add" onclick="addToCart(2)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj4K58Zu74VPZ8I4XzxWSxQ2dmRzflEyTP8WEOYbuJVQ&s=10" alt="Mechanical Keyboard" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Mechanical Keyboard</h3>
+                        <p class="product-price">$89.50</p>
+                        <button type="button" class="btn-add" onclick="addToCart(3)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo85eRJiIKb86Ex-vD9G7vFibjh_A6RlwmNblZvC2DaA&s=10" alt="Ergonomic Wireless Mouse" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Ergonomic Wireless Mouse</h3>
+                        <p class="product-price">$39.99</p>
+                        <button type="button" class="btn-add" onclick="addToCart(4)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8z6NcQAq96vz19zDB6_cLpPDhRg0TC5EjN9Q4wU2sZQ&s=10" alt="Portable Bluetooth Speaker" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Portable Bluetooth Speaker</h3>
+                        <p class="product-price">$54.99</p>
+                        <button type="button" class="btn-add" onclick="addToCart(5)">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8HwNuIUMWb06L2MxKzLiRihG8SnZLD_j4YUFQ7iSBlg&s" alt="Minimalist Laptop Backpack" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Minimalist Laptop Backpack</h3>
+                        <p class="product-price">$64.00</p>
+                        <button type="button" class="btn-add" onclick="addToCart(6)">Add to Cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. Shopping Cart Section -->
+        <aside id="cart-section" class="cart-section" aria-labelledby="cart-heading">
+            <div class="section-header">
+                <h2 id="cart-heading">Shopping Cart</h2>
+                <button type="button" id="clear-cart-btn" class="btn-clear" onclick="clearCart()" disabled>Clear All</button>
+            </div>
+
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">Your cart is empty. Add products to get started!</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <span id="total-items">0</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total Amount</span>
+                    <span id="total-amount">$0.00</span>
+                </div>
+                <button type="button" id="checkout-btn" class="btn-checkout" onclick="checkout()" disabled>
+                    Checkout
+                </button>
+            </div>
+
+            <p id="cart-status" class="cart-status" role="status" aria-live="polite"></p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
